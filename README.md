@@ -31,9 +31,9 @@ Shows welcome message with available commands and bot info.
 Clone a full repository, a folder inside a repo, or a single file.
 
 **Examples:**
-- `/clone https://github.com/oluwaseyori/gitcloner`
-- `/clone https://github.com/oluwaseyori/gitcloner/tree/main/path/to/folder`
-- `/clone https://github.com/oluwaseyori/gitcloner/blob/main/path/to/file.py`
+- `/clone https://github.com/username/repository`
+- `/clone https://github.com/username/repository/tree/main/path/to/folder`
+- `/clone https://github.com/username/repository/blob/main/path/to/file.py`
 
 ---
 
