@@ -1,129 +1,80 @@
-# 🧩 Seyori's Gitcloner Bot
+# 🤖 GitHub Downloader Bot
 
-A Telegram bot that helps you **download GitHub repositories, folders, files, and release assets** directly inside Telegram.  
-No more manual cloning or zip downloads — just send a command, and the bot does all the heavy lifting for you.
-
-👉 Try it now: [Seyori's Gitcloner](https://t.me/seyorisgitclonebot)
-
----
+A powerful Telegram bot that simplifies downloading from GitHub. Just send any GitHub URL and get your files instantly!
 
 ## ✨ Features
 
-- 📂 **Clone entire repositories** (with full source code).
-- 📁 **Download specific folders or files** from GitHub.
-- 📊 **Fetch GitHub repository statistics** (stars, forks, watchers, size, license, etc.).
-- 📦 **Download release assets** by selecting from available files.
-- 📤 **Automatic compression & file splitting** for large repos (so you never lose data).
-- ⚡ **Fast downloads** using GitHub’s CDN and Telegram’s file infrastructure.
+- **📁 Clone Repositories** - Download entire GitHub repositories as ZIP files
+- **📂 Download Folders** - Get specific folders from any repository
+- **📄 Single Files** - Download individual files directly
+- **📦 Release Assets** - Browse and download release assets with an interactive menu
+- **⚡ Direct Downloads** - Direct asset URLs work immediately
+- **📊 Repository Stats** - Get quick statistics for any repository
+- **🔄 Auto File Splitting** - Handles files up to 2GB (splits larger files)
+- **🎯 Smart Filename Handling** - Preserves original names while ensuring compatibility
 
----
+## 🚀 How to Use
 
-## 🚀 Commands
+Simply send any GitHub URL to the bot and it will handle everything automatically!
 
-All commands are sent in **Telegram chat** with the bot.
+### Examples:
 
-### `/start`
-Shows welcome message with available commands and bot info.
+| URL Type | Example | What happens |
+|----------|---------|--------------|
+| **Repository** | `https://github.com/user/repo` | Downloads entire repo as ZIP |
+| **Folder** | `https://github.com/user/repo/tree/main/folder` | Downloads specific folder |
+| **File** | `https://github.com/user/repo/blob/main/file.py` | Downloads single file |
+| **Release Tag** | `https://github.com/user/repo/releases/tag/v1.0` | Shows menu to select assets |
+| **Direct Asset** | `https://github.com/user/repo/releases/download/v1.0/app.apk` | Downloads immediately |
 
----
+### Commands
 
-### `/clone <github-url>`
-Clone a full repository, a folder inside a repo, or a single file.
+- `/start` - Welcome message and usage guide
+- `/stats <github_url>` - Get repository statistics (stars, forks, size, etc.)
 
-**Examples:**
-- `/clone https://github.com/username/repository`
-- `/clone https://github.com/username/repository/tree/main/path/to/folder`
-- `/clone https://github.com/username/repository/blob/main/path/to/file.py`
+## 📱 Examples
 
----
-
-### `/stats <github-url>`
-Get quick stats about a repository.
-
-**Example:**
+**Clone a repository:**
 ```
-/stats https://github.com/oluwaseyori/gitcloner
-```
-
-**Output:**
-- Stars ⭐
-- Forks 🍴
-- Watchers 👀
-- License 📜
-- Repo Size 💾
-- Last Updated ⏰
-- Default Branch 🌿
-- GitHub link 🔗
-
----
-
-### `/release <release-url>`
-Download assets from a specific GitHub release.  
-
-The bot will display a list of files with sizes, and you can tap to download the one you need.
-
-**Example:**
-```
-/release https://github.com/username/repository/releases/tag/v1.0.0
+Send: https://github.com/octocat/Hello-World
+Get: Hello-World.zip with the entire repository
 ```
 
----
+**Download a specific folder:**
+```
+Send: https://github.com/octocat/Hello-World/tree/main/src
+Get: Hello-World_src.zip containing only the src folder
+```
 
-## 📦 Large File Handling
+**Browse release assets:**
+```
+Send: https://github.com/octocat/Hello-World/releases/tag/v1.0
+Get: Interactive buttons to choose which asset to download
+```
 
-- Files **≤ 45MB** → Sent directly in chat.  
-- Files **≤ 2GB** → Uploaded via a staging channel, then forwarded to you.  
-- Files **> 2GB** → Automatically split into parts (e.g., `.part001`, `.part002`, etc.) with recombination instructions:
-  ```bash
-  cat repo.zip.part* > repo.zip
-  unzip repo.zip
-  ```
+**Direct file download:**
+```
+Send: https://github.com/octocat/Hello-World/releases/download/v1.0/app.apk
+Get: app.apk file immediately
+```
 
----
+## ⚙️ File Size Handling
 
-## 🛠 How It Works
+- **< 50MB** - Sent directly to you
+- **50MB - 2GB** - Uploaded via channel and forwarded (faster, more reliable)
+- **> 2GB** - Automatically split into parts with merge instructions
 
-1. Send the bot a GitHub link with the correct command.
-2. The bot clones/downloads the repo or file in a temp workspace.
-3. It compresses the data and optimizes it for Telegram upload.
-4. The file is sent back to you inside Telegram.
+## 🛡️ Limitations
 
----
+- Maximum file size: 2GB (splits larger files)
+- Release assets limited to first 15 items per release
+- GitHub API rate limits apply (but bot handles them gracefully)
 
-## 📷 Example Workflow
+## 👨‍💻 About
 
-- You:  
-  `/clone https://github.com/oluwaseyori/gitcloner`
-
-- Bot:  
-  `Cloning gitcloner...`  
-  `Compressing...`  
-  `Uploading...`  
-
-- Result:  
-  You receive `gitcloner.zip` directly in your chat.
-
----
-
-## 🔒 Notes
-
-- This bot currently works best with public repos.
-- Be mindful of Telegram’s **2GB per file upload limit**.
-- GitHub repositories with very large histories are cloned shallowly (`--depth=1`) for speed.
+- Access bot via [Telegram](https://t.me/seyorisgitclonebot)
+- Created by [Seyori](https://t.me/s3yori) on Telegram
 
 ---
 
-## 👤 Author
-
-- Created by [Seyori](https://t.me/s3yori)  
-- Bot link: [Seyori's Gitcloner](https://t.me/seyorisgitclonebot)
-
----
-
-## ❤️ Support
-
-If you enjoy using this bot, consider:
-- Sharing it with friends.  
-- Following the author for updates.
-
----
+**Ready to use? Just send any GitHub URL to get started!**
